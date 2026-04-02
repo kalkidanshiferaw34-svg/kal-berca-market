@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kal Berca Market Portal</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('khat 1.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header {
+    width: 100%;
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  header h1 {
+    color: blue;
+    border: 3px solid gold;
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 15px;
+    background-color: rgba(255,255,255,0.2);
+    font-size: 36px;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+  }
+
+  .box {
+    background: rgba(0,0,0,0.7);
+    padding: 30px;
+    width: 350px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  input, button {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+  }
+
+  button {
+    background: gold;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background: orange;
+  }
+
+  .toggle {
+    color: cyan;
+    cursor: pointer;
+    margin-top: 10px;
+    display: block;
+  }
+
+  .page {
+    display: none;
+    flex: 1;
+    padding: 20px;
+    background-color: #f0f0f0;
+    color: black;
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .action-buttons button {
+    width: 180px;
+    height: 70px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  /* Products section with images */
+  .products {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    padding: 25px;
+    margin: 15px 0;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  /* Semi-transparent overlay for readability */
+  .product::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+  }
+
+  .product span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .product .kind {
+    margin-left: 20px;
+    font-size: 18px;
+    font-weight: normal;
+    color: #ffcc00;
+  }
+
+  .product .price {
+    font-size: 22px;
+    color: #00ff00;
+  }
+
+  #gelemso { background-image: url('khat 2.jpg'); }
+  #wendo   { background-image: url('khat 3.jpg'); }
+  #katira  { background-image: url('khat 1.jpg'); }
+
+  .logout-btn {
+    display: block;
+    width: 200px;
+    margin: 40px auto 0 auto;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .payment-details {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .payment-details p {
+    margin: 8px 0;
+    font-size: 18px;
+  }
+
+  #screenshotInput {
+    border: 2px dashed #aaa;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  #confirmationMsg {
+    text-align: center;
+    font-weight: bold;
+    color: green;
+    margin-top: 20px;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kal Berca Market</h1>
+</header>
+
+<div class="container" id="authBox">
+  <div class="box" id="loginForm">
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username" required>
+    <input type="password" id="loginPass" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <span class="toggle" onclick="showSignup()">Don't have an account? Sign Up</span>
+  </div>
+
+  <div class="box" id="signupForm" style="display:none;">
+    <h2>Sign Up</h2>
+    <input type="text" id="newUser" placeholder="Username" required>
+    <input type="password" id="newPass" placeholder="Password" required>
+    <button onclick="signup()">Sign Up</button>
+    <span class="toggle" onclick="showLogin()">Already have an account? Login</span>
+  </div>
+</div>
+
+<!-- Home Page -->
+<div class="page" id="homePage">
+  <div class="action-buttons">
+    <button onclick="showPaymentMethods()">Recharge</button>
+    <button onclick="alert('Withdraw clicked!')">Withdraw</button>
+  </div>
+
+  <h2 style="text-align:center; margin-bottom:30px;">Products</h2>
+  <div class="products">
+    <div class="product" id="gelemso" onclick="showPaymentMethods()">
+      <span>Gelemso <span class="kind">VIP1</span></span>
+      <span class="price">1200</span>
+    </div>
+    <div class="product" id="wendo" onclick="showPaymentMethods()">
+      <span>Wendo <span class="kind">VIP2</span></span>
+      <span class="price">3000</span>
+    </div>
+    <div class="product" id="katira" onclick="showPaymentMethods()">
+      <span>Katira <span class="kind">VIP3</span></span>
+      <span class="price">5000</span>
+    </div>
+  </div>
+
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<!-- Payment Method Page -->
+<div class="page" id="paymentPage">
+  <h2 style="text-align:center;">Choose Payment Method</h2>
+  <div class="action-buttons">
+    <button onclick="showPaymentInfo('CBE')">CBE</button>
+    <button onclick="showPaymentInfo('Telebirr')">Telebirr</button>
+    <button onclick="showPaymentInfo('Mpessa')">Mpessa</button>
+  </div>
+  <button onclick="goHome()">Back</button>
+</div>
+
+<!-- Payment Info Page -->
+<div class="page" id="paymentInfoPage">
+  <h2 id="paymentTitle" style="text-align:center;"></h2>
+  <div class="box">
+    <div class="payment-details" id="paymentDetails"></div>
+    <p style="font-weight:bold;">After finishing, send a screenshot of the payment:</p>
+    <input type="file" id="screenshotInput" accept="image/*">
+    <button onclick="donePayment()">Done</button>
+    <p id="confirmationMsg"></p>
+  </div>
+  <button onclick="showPaymentMethods()">Back</button>
+</div>
+
+<script>
+  let savedUser = "";
+  let savedPass = "";
+
+  function showSignup() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+  }
+  function showLogin() {
+    document.getElementById("signupForm").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+  }
+
+  function signup() {
+    savedUser = document.getElementById("newUser").value;
+    savedPass = document.getElementById("newPass").value;
+    if(savedUser && savedPass){
+      alert("Account created! Please login.");
+      showLogin();
+    } else {
+      alert("Please fill in both fields!");
+    }
+  }
+
+  function login() {
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+    if(user === savedUser && pass === savedPass){
+      document.getElementById("authBox").style.display = "none";
+      document.getElementById("homePage").style.display = "block";
+      document.body.style.backgroundImage = "none";
+      document.body.style.color = "black";
+    } else {
+      alert("Invalid username or password!");
+    }
+  }
+
+  function logout() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("authBox").style.display = "flex";
+    document.body.style.backgroundImage = "url('khat1.jpg')";
+    document.body.style.color = "white";
+  }
+
+  function goHome() {
+    document.querySelectorAll('.page').forEach(p => p.style.display='none');
+    document.getElementById('homePage').style.display = 'block';
+  }
+
+  function showPaymentMethods() {
+    document.querySelectorAll('.page').forEach(p => p.style.display='none');
+    document.getElementById('paymentPage').style.display = 'block';
+  }
+
+  function showPaymentInfo(method) {
+    const details = {
+      "CBE": {name: "Kalkidan Shiferaw", account: "1000281142031"},
+      "Telebirr": {name: "Kalkidan Shiferaw", account: "1000281142031"},
+      "Mpessa": {name: "Kalkidan Shiferaw", account: "1000281142031"}
+    };
+    document.querySelectorAll('.page').forEach(p => p.style.display='none');
+    document.getElementById('paymentInfoPage').style.display = 'block';
+    document.getElementById('paymentTitle').innerText = `${method} Payment Details`;
+    document.getElementById('paymentDetails').innerHTML =
+      `<p><strong>Account Name:</strong> ${details[method].name}</p>
+       <p><strong>Account Number:</strong> ${details[method].account}</p>`;
+    document.getElementById('confirmationMsg').innerText = '';
+    document.getElementById('screenshotInput').value = '';
+  }
+
+  function donePayment() {
+    const fileInput = document.getElementById('screenshotInput');
+    if(fileInput.files.length === 0){
+      alert("Please upload the screenshot!");
+      return;
+    }
+    document.getElementById('confirmationMsg').innerText = "Payment successfully submitted!";
+  }
+</script>
+
+</body>
+</html>
